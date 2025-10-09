@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>T04 – SVG House &amp; Garden</title>
+  <style>
+    body {
+      background: #f0f4fa;
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      text-align: center;
+    }
+    .svg-container {
+      display: inline-block;
+      border: 4px solid #4a90e2;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      padding: 12px;
+    }
+    h1 {
+      margin-bottom: 24px;
+      color: #2d3e50;
+    }
+    /* Scoped styles for annotated SVG */
+    #scene-annotated #annotations {
+      font-size: 12px;
+      fill: #333;
+      stroke: #999;
+      stroke-width: 1;
+      pointer-events: none;
+    }
+    #scene-annotated #annotations text {
+      fill: #333;
+      stroke: none;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      background: #fff;
+      pointer-events: none;
+    }
+    #scene-annotated #annotations line {
+      stroke: #999;
+      stroke-width: 1;
+      pointer-events: none;
+    }
+    /* Scoped styles for adjusted SVG */
+    #scene-adjusted .high-contrast {
+      stroke: #222;
+      stroke-width: 3;
+    }
+    #scene-adjusted .window-frame {
+      stroke: #1a237e;
+      stroke-width: 2.5;
+    }
+    #scene-adjusted .fence {
+      stroke: #a0522d;
+      stroke-width: 7;
+      stroke-dasharray: 14,7;
+      stroke-linecap: round;
+      fill: none;
+    }
+    #scene-adjusted .fence-base {
+      stroke: #6d4c1b;
+      stroke-width: 5;
+      stroke-dasharray: 10,6;
+    }
+    #scene-adjusted .door {
+      stroke: #3e2723;
+      stroke-width: 2.5;
+    }
+    #scene-adjusted .roof {
+      stroke: #b71c1c;
+      stroke-width: 5;
+    }
+    #scene-adjusted .chimney {
+      stroke: #5d4037;
+      stroke-width: 2.5;
+    }
+    #scene-adjusted .tree-trunk {
+      stroke: #4e342e;
+      stroke-width: 2.5;
+    }
+    #scene-adjusted .tree-leaf {
+      stroke: #1b5e20;
+      stroke-width: 2;
+    }
+    #scene-adjusted .mailbox-post {
+      stroke: #795548;
+      stroke-width: 3;
+    }
+    #scene-adjusted .mailbox-body {
+      stroke: #263238;
+      stroke-width: 2;
+    }
+    #scene-adjusted .mailbox-flag {
+      stroke: #c62828;
+      stroke-width: 2;
+    }
+    #scene-adjusted .stone-path {
+      stroke: #888;
+      stroke-width: 2.5;
+      fill: none;
+    }
+    #scene-adjusted .smoke {
+      fill: #e0e0e0;
+      opacity: 0.7;
+      stroke: none;
+    }
+    figure {
+      margin: 32px auto 32px auto;
+      display: table;
+    }
+    figcaption {
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #4a90e2;
+      font-size: 1.1em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>T04 – SVG House &amp; Garden</h1>
+  <figure id="scene-original">
+    <figcaption>Original scene</figcaption>
+    <div class="svg-container">
+      <svg
+        viewBox="0 0 800 500"
+        width="800"
+        height="500"
+        role="img"
+        aria-labelledby="svgTitle svgDesc"
+        tabindex="0"
+      >
+        <title id="svgTitle">House and Garden Scene</title>
+        <desc id="svgDesc">
+          An SVG illustration of a house with a red roof, chimney, blue windows, brown door, a tree, a fence, a curved garden path, sun, cloud, and a caption.
+        </desc>
+        <!-- Sky -->
+        <rect x="0" y="0" width="800" height="300" fill="#b3e0ff" />
+        <!-- Grass -->
+        <rect x="0" y="300" width="800" height="200" fill="#7fd97f" />
+
+        <!-- Sun (circle) -->
+        <circle cx="100" cy="100" r="50" fill="#ffe066" stroke="#ffd700" stroke-width="4" />
+
+        <!-- Cloud (ellipse + circles) -->
+        <ellipse cx="250" cy="90" rx="40" ry="25" fill="#fff" opacity="0.9"/>
+        <circle cx="220" cy="95" r="22" fill="#fff" opacity="0.9"/>
+        <circle cx="270" cy="100" r="18" fill="#fff" opacity="0.9"/>
+
+        <!-- Tree trunk (rect) -->
+        <rect x="650" y="270" width="24" height="80" fill="#8d5524" />
+        <!-- Tree foliage (circle, ellipse) -->
+        <circle cx="662" cy="260" r="38" fill="#4caf50" />
+        <ellipse cx="690" cy="270" rx="22" ry="30" fill="#43a047" opacity="0.85"/>
+        <ellipse cx="635" cy="275" rx="18" ry="25" fill="#388e3c" opacity="0.8"/>
+
+        <!-- House body (rect) -->
+        <rect x="320" y="200" width="200" height="140" fill="#ffe5b4" stroke="#bfa06a" stroke-width="3"/>
+        <!-- Roof (polygon) -->
+        <polygon points="310,200 420,120 530,200" fill="#e74c3c" stroke="#b03a2e" stroke-width="4"/>
+        <!-- Chimney (rect) -->
+        <rect x="470" y="135" width="24" height="45" fill="#b04a19" stroke="#7a2e0b" stroke-width="2"/>
+        <!-- Chimney smoke (path) -->
+        <path d="M482 135 Q490 120 478 110 Q470 100 482 90" fill="none" stroke="#bbb" stroke-width="3" opacity="0.5"/>
+
+        <!-- Door (rect) -->
+        <rect x="400" y="270" width="40" height="70" fill="#8d5524" stroke="#5c3310" stroke-width="2"/>
+        <!-- Door knob (circle) -->
+        <circle cx="435" cy="305" r="4" fill="#ffd700" />
+
+        <!-- Left window (rect + cross lines) -->
+        <rect x="340" y="230" width="40" height="40" fill="#87ceeb" stroke="#4682b4" stroke-width="2"/>
+        <line x1="340" y1="250" x2="380" y2="250" stroke="#4682b4" stroke-width="2"/>
+        <line x1="360" y1="230" x2="360" y2="270" stroke="#4682b4" stroke-width="2"/>
+
+        <!-- Right window (rect + cross lines) -->
+        <rect x="440" y="230" width="40" height="40" fill="#87ceeb" stroke="#4682b4" stroke-width="2"/>
+        <line x1="440" y1="250" x2="480" y2="250" stroke="#4682b4" stroke-width="2"/>
+        <line x1="460" y1="230" x2="460" y2="270" stroke="#4682b4" stroke-width="2"/>
+
+        <!-- Fence (polyline) -->
+        <polyline
+          points="200,340 210,320 220,340 230,320 240,340 250,320 260,340 270,320 280,340 290,320 300,340"
+          fill="none"
+          stroke="#f5deb3"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+        <!-- Fence base (line) -->
+        <line x1="200" y1="340" x2="300" y2="340" stroke="#deb887" stroke-width="6"/>
+
+        <!-- Curved garden path (path) -->
+        <path
+          d="M420 340 Q410 400 500 480 Q600 500 650 420"
+          fill="none"
+          stroke="#bca37f"
+          stroke-width="14"
+          opacity="0.7"
+        />
+
+        <!-- Caption (text) -->
+        <text x="400" y="480" text-anchor="middle" font-size="28" fill="#2d3e50" font-family="Arial, sans-serif">
+          Home Sweet Home
+        </text>
+      </svg>
+    </div>
+  </figure>
+  <figure id="scene-annotated-figure">
+    <figcaption>Annotated scene (Step 2)</figcaption>
+    <div class="svg-container">
+      <svg
+        id="scene-annotated"
+        viewBox="0 0 800 500"
+        width="800"
+        height="500"
+        role="img"
+        aria-labelledby="svgTitle2 svgDesc2"
+        tabindex="0"
+      >
+        <title id="svgTitle2">House and Garden Scene (Annotated)</title>
+        <desc id="svgDesc2">
+          An SVG illustration of a house and garden, with annotation labels for each SVG shape type.
+        </desc>
+        <!-- Sky -->
+        <rect x="0" y="0" width="800" height="300" fill="#b3e0ff" />
+        <!-- Grass -->
+        <rect x="0" y="300" width="800" height="200" fill="#7fd97f" />
+
+        <!-- Sun (circle) -->
+        <circle cx="100" cy="100" r="50" fill="#ffe066" stroke="#ffd700" stroke-width="4" />
+
+        <!-- Cloud (ellipse + circles) -->
+        <ellipse cx="250" cy="90" rx="40" ry="25" fill="#fff" opacity="0.9"/>
+        <circle cx="220" cy="95" r="22" fill="#fff" opacity="0.9"/>
+        <circle cx="270" cy="100" r="18" fill="#fff" opacity="0.9"/>
+
+        <!-- Tree trunk (rect) -->
+        <rect x="650" y="270" width="24" height="80" fill="#8d5524" />
+        <!-- Tree foliage (circle, ellipse) -->
+        <circle cx="662" cy="260" r="38" fill="#4caf50" />
+        <ellipse cx="690" cy="270" rx="22" ry="30" fill="#43a047" opacity="0.85"/>
+        <ellipse cx="635" cy="275" rx="18" ry="25" fill="#388e3c" opacity="0.8"/>
+
+        <!-- House body (rect) -->
+        <rect x="320" y="200" width="200" height="140" fill="#ffe5b4" stroke="#bfa06a" stroke-width="3"/>
+        <!-- Roof (polygon) -->
+        <polygon points="310,200 420,120 530,200" fill="#e74c3c" stroke="#b03a2e" stroke-width="4"/>
+        <!-- Chimney (rect) -->
+        <rect x="470" y="135" width="24" height="45" fill="#b04a19" stroke="#7a2e0b" stroke-width="2"/>
+        <!-- Chimney smoke (path) -->
+        <path d="M482 135 Q490 120 478 110 Q470 100 482 90" fill="none" stroke="#bbb" stroke-width="3" opacity="0.5"/>
+
+        <!-- Door (rect) -->
+        <rect x="400" y="270" width="40" height="70" fill="#8d5524" stroke="#5c3310" stroke-width="2"/>
+        <!-- Door knob (circle) -->
+        <circle cx="435" cy="305" r="4" fill="#ffd700" />
+
+        <!-- Left window (rect + cross lines) -->
+        <rect x="340" y="230" width="40" height="40" fill="#87ceeb" stroke="#4682b4" stroke-width="2"/>
+        <line x1="340" y1="250" x2="380" y2="250" stroke="#4682b4" stroke-width="2"/>
+        <line x1="360" y1="230" x2="360" y2="270" stroke="#4682b4" stroke-width="2"/>
+
+        <!-- Right window (rect + cross lines) -->
+        <rect x="440" y="230" width="40" height="40" fill="#87ceeb" stroke="#4682b4" stroke-width="2"/>
+        <line x1="440" y1="250" x2="480" y2="250" stroke="#4682b4" stroke-width="2"/>
+        <line x1="460" y1="230" x2="460" y2="270" stroke="#4682b4" stroke-width="2"/>
+
+        <!-- Fence (polyline) -->
+        <polyline
+          points="200,340 210,320 220,340 230,320 240,340 250,320 260,340 270,320 280,340 290,320 300,340"
+          fill="none"
+          stroke="#f5deb3"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+        <!-- Fence base (line) -->
+        <line x1="200" y1="340" x2="300" y2="340" stroke="#deb887" stroke-width="6"/>
+
+        <!-- Curved garden path (path) -->
+        <path
+          d="M420 340 Q410 400 500 480 Q600 500 650 420"
+          fill="none"
+          stroke="#bca37f"
+          stroke-width="14"
+          opacity="0.7"
+        />
+
+        <!-- Caption (text) -->
+        <text x="400" y="480" text-anchor="middle" font-size="28" fill="#2d3e50" font-family="Arial, sans-serif">
+          Home Sweet Home
+        </text>
+
+        <!-- Annotations group -->
+        <g id="annotations">
+          <!-- circle: sun -->
+          <line x1="150" y1="80" x2="100" y2="100" />
+          <text x="155" y="75">circle<br/>cx=100<br/>cy=100<br/>r=50</text>
+
+          <!-- rect: house body -->
+          <line x1="320" y1="200" x2="300" y2="170" />
+          <text x="230" y="170">rect<br/>x=320<br/>y=200<br/>width=200<br/>height=140</text>
+
+          <!-- ellipse: cloud -->
+          <line x1="290" y1="70" x2="250" y2="90" />
+          <text x="295" y="65">ellipse<br/>cx=250<br/>cy=90<br/>rx=40<br/>ry=25</text>
+
+          <!-- line: window cross -->
+          <line x1="380" y1="250" x2="410" y2="240" />
+          <text x="415" y="235">line<br/>(340,250)→(380,250)</text>
+
+          <!-- polyline: fence -->
+          <line x1="250" y1="320" x2="250" y2="300" />
+          <text x="220" y="295">polyline<br/>points="200,340 210,320 220,340..."</text>
+
+          <!-- polygon: roof -->
+          <line x1="420" y1="120" x2="470" y2="90" />
+          <text x="475" y="85">polygon<br/>points="310,200 420,120 530,200"</text>
+
+          <!-- path: garden path -->
+          <line x1="500" y1="480" x2="540" y2="510" />
+          <text x="545" y="515">path<br/>M420 340 Q410 400 500 480...</text>
+
+          <!-- text: caption -->
+          <line x1="400" y1="480" x2="400" y2="505" />
+          <text x="350" y="520">text<br/>x=400<br/>y=480</text>
+        </g>
+      </svg>
+    </div>
+  </figure>
+  <!-- BEGIN: Adjusted scene (Step 3) -->
+  <figure id="scene-adjusted-figure">
+    <figcaption>Adjusted scene (Step 3)</figcaption>
+    <div class="svg-container">
+      <svg
+        id="scene-adjusted"
+        viewBox="0 0 800 500"
+        width="800"
+        height="500"
+        role="img"
+        aria-labelledby="svgTitle3 svgDesc3"
+        tabindex="0"
+      >
+        <title id="svgTitle3">House and Garden Scene (Adjusted)</title>
+        <desc id="svgDesc3">
+          An SVG illustration of a house and garden, with improved color contrast, repositioned elements, a dashed fence, a curved stone footpath, a mailbox, and chimney smoke.
+        </desc>
+        <!-- Sky -->
+        <rect x="0" y="0" width="800" height="300" fill="#b3e0ff" />
+        <!-- Grass -->
+        <rect x="0" y="300" width="800" height="200" fill="#7fd97f" />
+
+        <!-- Sun (circle) -->
+        <circle cx="100" cy="100" r="50" fill="#ffe066" stroke="#ffd700" stroke-width="4" />
+
+        <!-- Cloud (ellipse + circles) -->
+        <circle cx="220" cy="95" r="22" fill="#fff" opacity="0.9"/>
+        <circle cx="270" cy="100" r="18" fill="#fff" opacity="0.9"/>
+
+        <!-- Tree group: shifted left for balance -->
+        <g transform="translate(-40,0)">
+          <!-- Tree trunk -->
+          <rect x="650" y="270" width="24" height="80" fill="#8d5524" class="tree-trunk"/>
+          <!-- Tree foliage -->
+          <circle cx="662" cy="260" r="38" fill="#4caf50" class="tree-leaf"/>
+          <ellipse cx="690" cy="270" rx="22" ry="30" fill="#43a047" opacity="0.85" class="tree-leaf"/>
+          <ellipse cx="635" cy="275" rx="18" ry="25" fill="#388e3c" opacity="0.8" class="tree-leaf"/>
+        </g>
+
+        <!-- House group: shifted right for balance -->
+        <g transform="translate(30,0)">
+          <!-- House body -->
+          <rect x="320" y="200" width="200" height="140" fill="#ffe5b4" class="high-contrast"/>
+          <!-- Roof -->
+          <polygon points="310,200 420,120 530,200" fill="#e74c3c" class="roof"/>
+          <!-- Chimney -->
+          <rect x="470" y="135" width="24" height="45" fill="#b04a19" class="chimney"/>
+          <!-- Chimney smoke (original path, faded) -->
+          <path d="M482 135 Q490 120 478 110 Q470 100 482 90" fill="none" stroke="#bbb" stroke-width="3" opacity="0.3"/>
+          <!-- Door -->
+          <rect x="400" y="270" width="40" height="70" fill="#8d5524" class="door"/>
+          <!-- Door knob -->
+          <circle cx="435" cy="305" r="4" fill="#ffd700" />
+          <!-- Left window -->
+          <rect x="340" y="230" width="40" height="40" fill="#87ceeb" class="window-frame"/>
+          <line x1="340" y1="250" x2="380" y2="250" stroke="#1a237e" stroke-width="2.5"/>
+          <line x1="360" y1="230" x2="360" y2="270" stroke="#1a237e" stroke-width="2.5"/>
+          <!-- Right window -->
+          <rect x="440" y="230" width="40" height="40" fill="#87ceeb" class="window-frame"/>
+          <line x1="440" y1="250" x2="480" y2="250" stroke="#1a237e" stroke-width="2.5"/>
+          <line x1="460" y1="230" x2="460" y2="270" stroke="#1a237e" stroke-width="2.5"/>
+        </g>
+
+        <!-- Fence (polyline): improved contrast, dashed stroke -->
+        <polyline
+          class="fence"
+          points="200,340 210,320 220,340 230,320 240,340 250,320 260,340 270,320 280,340 290,320 300,340"
+        />
+        <!-- Fence base (line): improved contrast, dashed stroke -->
+        <line x1="200" y1="340" x2="300" y2="340" class="fence-base"/>
+
+        <!-- Curved garden path (original, faded for context) -->
+        <path
+          d="M420 340 Q410 400 500 480 Q600 500 650 420"
+          fill="none"
+          stroke="#bca37f"
+          stroke-width="10"
+          opacity="0.3"
+        />
+
+        <!-- New: Curved stone footpath to door -->
+        <path
+          class="stone-path"
+          d="M450 410 Q440 390 430 370 Q425 360 420 350 Q415 340 430 340 Q445 340 440 350 Q435 360 440 370 Q445 380 460 400"
+        />
+        <!-- Stones on the path -->
+        <ellipse cx="445" cy="405" rx="8" ry="5" fill="#e0d7c3" stroke="#888" stroke-width="1"/>
+        <ellipse cx="438" cy="390" rx="7" ry="4" fill="#e0d7c3" stroke="#888" stroke-width="1"/>
+        <ellipse cx="432" cy="375" rx="6" ry="3.5" fill="#e0d7c3" stroke="#888" stroke-width="1"/>
+        <ellipse cx="427" cy="355" rx="5" ry="3" fill="#e0d7c3" stroke="#888" stroke-width="1"/>
+
+        <!-- New: Mailbox near path -->
+        <g>
+          <!-- Mailbox post -->
+          <rect x="470" y="390" width="6" height="30" fill="#a1887f" class="mailbox-post"/>
+          <!-- Mailbox body -->
+          <rect x="460" y="375" width="26" height="18" rx="5" fill="#e3eafc" class="mailbox-body"/>
+          <!-- Mailbox lid (polygon) -->
+          <polygon points="460,375 473,365 486,375" fill="#90caf9" class="mailbox-body"/>
+          <!-- Mailbox flag -->
+          <rect x="482" y="378" width="3" height="12" fill="#e53935" class="mailbox-flag"/>
+          <polygon points="485,378 490,382 485,386" fill="#e53935" class="mailbox-flag"/>
+        </g>
+
+        <!-- New: Chimney smoke (subtle, using ellipses) -->
+        <g>
+          <ellipse class="smoke" cx="512" cy="130" rx="10" ry="5"/>
+          <ellipse class="smoke" cx="520" cy="120" rx="13" ry="7" opacity="0.5"/>
+          <ellipse class="smoke" cx="530" cy="110" rx="9" ry="4" opacity="0.4"/>
+        </g>
+
+        <!-- Caption (text) -->
+        <text x="400" y="480" text-anchor="middle" font-size="28" fill="#2d3e50" font-family="Arial, sans-serif">
+          Home Sweet Home
+        </text>
+      </svg>
+    </div>
+  </figure>
+  <!-- END: Adjusted scene (Step 3) -->
+  <!-- BEGIN: Grouped windows scene (Step 4) -->
+  <figure id="scene-grouped-figure">
+    <figcaption>Grouped windows scene (Step 4)</figcaption>
+    <div class="svg-container">
+      <svg
+        id="scene-grouped"
+        viewBox="0 0 800 500"
+        width="800"
+        height="500"
+        role="img"
+        aria-labelledby="svgTitle4 svgDesc4"
+        tabindex="0"
+      >
+        <title id="svgTitle4">House and Garden Scene (Grouped Windows)</title>
+        <desc id="svgDesc4">
+          An SVG illustration of a house and garden, with both windows defined as a reusable group and placed using &lt;use&gt;.
+        </desc>
+        <style>
+          /* Scoped styles for grouped SVG only */
+          #scene-grouped .window-rect {
+            fill: #87ceeb;
+            stroke: #4682b4;
+            stroke-width: 2;
+          }
+          #scene-grouped .window-mullion {
+            stroke: #4682b4;
+            stroke-width: 2;
+          }
+        </style>
+        <!-- Sky -->
+        <rect x="0" y="0" width="800" height="300" fill="#b3e0ff" />
+        <!-- Grass -->
+        <rect x="0" y="300" width="800" height="200" fill="#7fd97f" />
+
+        <!-- Sun (circle) -->
+        <circle cx="100" cy="100" r="50" fill="#ffe066" stroke="#ffd700" stroke-width="4" />
+
+        <!-- Cloud (ellipse + circles) -->
+        <ellipse cx="250" cy="90" rx="40" ry="25" fill="#fff" opacity="0.9"/>
+        <circle cx="220" cy="95" r="22" fill="#fff" opacity="0.9"/>
+        <circle cx="270" cy="100" r="18" fill="#fff" opacity="0.9"/>
+
+        <!-- Tree trunk (rect) -->
+        <rect x="650" y="270" width="24" height="80" fill="#8d5524" />
+        <!-- Tree foliage (circle, ellipse) -->
+        <circle cx="662" cy="260" r="38" fill="#4caf50" />
+        <ellipse cx="690" cy="270" rx="22" ry="30" fill="#43a047" opacity="0.85"/>
+        <ellipse cx="635" cy="275" rx="18" ry="25" fill="#388e3c" opacity="0.8"/>
+
+        <!-- House body (rect) -->
+        <rect x="320" y="200" width="200" height="140" fill="#ffe5b4" stroke="#bfa06a" stroke-width="3"/>
+        <!-- Roof (polygon) -->
+        <polygon points="310,200 420,120 530,200" fill="#e74c3c" stroke="#b03a2e" stroke-width="4"/>
+        <!-- Chimney (rect) -->
+        <rect x="470" y="135" width="24" height="45" fill="#b04a19" stroke="#7a2e0b" stroke-width="2"/>
+        <!-- Chimney smoke (path) -->
+        <path d="M482 135 Q490 120 478 110 Q470 100 482 90" fill="none" stroke="#bbb" stroke-width="3" opacity="0.5"/>
+
+        <!-- Door (rect) -->
+        <rect x="400" y="270" width="40" height="70" fill="#8d5524" stroke="#5c3310" stroke-width="2"/>
+        <!-- Door knob (circle) -->
+        <circle cx="435" cy="305" r="4" fill="#ffd700" />
+
+        <!-- BEGIN: Window group definition -->
+        <defs>
+          <g id="window">
+            <!-- 35x30 window rectangle, matches original fill/stroke -->
+            <rect class="window-rect" x="0" y="0" width="35" height="30" />
+            <!-- Horizontal mullion -->
+            <line class="window-mullion" x1="0" y1="15" x2="35" y2="15" />
+            <!-- Vertical mullion -->
+            <line class="window-mullion" x1="17.5" y1="0" x2="17.5" y2="30" />
+          </g>
+        </defs>
+        <!-- END: Window group definition -->
+
+        <!-- Place left window using <use> and translate to (340, 240) -->
+        <!-- This matches the original window at x=340, y=230, width=40, height=40, but the group is 35x30, so we center vertically and horizontally -->
+        <!-- The benefit: easier reuse and consistent styling for all windows -->
+        <use href="#window" transform="translate(340,240)" />
+
+        <!-- Place right window using <use> and translate to (440, 240) -->
+        <use href="#window" transform="translate(440,240)" />
+
+        <!-- Fence (polyline) -->
+        <polyline
+          points="200,340 210,320 220,340 230,320 240,340 250,320 260,340 270,320 280,340 290,320 300,340"
+          fill="none"
+          stroke="#f5deb3"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+        <!-- Fence base (line) -->
+        <line x1="200" y1="340" x2="300" y2="340" stroke="#deb887" stroke-width="6"/>
+
+        <!-- Curved garden path (path) -->
+        <path
+          d="M420 340 Q410 400 500 480 Q600 500 650 420"
+          fill="none"
+          stroke="#bca37f"
+          stroke-width="14"
+          opacity="0.7"
+        />
+
+        <!-- Caption (text) -->
+        <text x="400" y="480" text-anchor="middle" font-size="28" fill="#2d3e50" font-family="Arial, sans-serif">
+          Home Sweet Home
+        </text>
+      </svg>
+    </div>
+  </figure>
+  <!-- END: Grouped windows scene (Step 4) -->
+</body>
+</html>
